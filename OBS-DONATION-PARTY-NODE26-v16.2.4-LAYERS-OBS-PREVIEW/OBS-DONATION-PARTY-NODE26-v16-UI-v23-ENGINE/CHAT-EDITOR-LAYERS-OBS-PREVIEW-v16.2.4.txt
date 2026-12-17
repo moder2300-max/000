@@ -1,0 +1,10 @@
+OBS Donation Party 16.2.4
+
+- Added independent layer stack for panel, comment, author, and empty author box.
+- Layers can be selected, reordered, shown/hidden, and locked/unlocked in the editor.
+- Layer order and visibility are persisted in the existing chat overlay config and applied to the OBS overlay.
+- Removed the old embedded live-chat test panel and its test controls.
+- Added a dedicated OBS design preview URL (?preview=1), separate from the live chat overlay URL.
+- The OBS preview uses a static sample message and does not connect to the live chat stream.
+
+Validation: TSX syntax transpilation passed. Full production build and live OBS runtime were not run in this environment.

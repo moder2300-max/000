@@ -1,0 +1,6 @@
+{
+  "name": "OBS DONATION PARTY",
+  "description": "Professional YouTube Live donation alert, full-screen celebration, and supporter leaderboard system for OBS Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

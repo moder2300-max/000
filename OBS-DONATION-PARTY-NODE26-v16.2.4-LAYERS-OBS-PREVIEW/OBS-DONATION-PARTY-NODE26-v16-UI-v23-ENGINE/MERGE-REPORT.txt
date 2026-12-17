@@ -1,0 +1,7 @@
+OBS Donation Party v16.2.0 — v16 UI + v23 stream engine port
+
+Base UI and feature pages are copied byte-for-byte from v16. The server youtubeService is ported from v23 streamList engine and adapted to v16 event persistence and realtime chat message contracts. v16 database tables and settings remain; quota_daily, seen_chat_messages and app_state are additive migrations. Manual broadcast discovery remains button-driven. Circuit breaker cannot be cleared by another manual scan; it requires explicit reset.
+
+Quota values are computed from API calls recorded by this application, not fetched from Google Cloud Monitoring. Endpoints: GET /api/youtube/quota; POST /api/youtube/quota/reset-protection.
+
+This source merge has not yet been built or exercised against a live YouTube account. Validate on Node.js 26 before production use.

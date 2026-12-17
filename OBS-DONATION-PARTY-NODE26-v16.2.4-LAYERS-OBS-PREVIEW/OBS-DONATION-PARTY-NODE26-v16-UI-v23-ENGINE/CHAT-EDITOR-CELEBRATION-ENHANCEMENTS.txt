@@ -1,0 +1,21 @@
+OBS Donation Party — v16.2.2
+Enhancements based on the uploaded v16.2.1 archive.
+
+1) Live Chat Editor
+- Added a separate customizable badge directly below the commenter's name.
+- Badge text, color and visual theme are editable (Royal Gold, Neon, Glass, Solid).
+- The badge is included in the saved live editor configuration and is rendered in the OBS overlay.
+- The commenter avatar and name remain a separate layer above the message box.
+
+2) Donation / Super Chat / Super Sticker / Membership celebrations
+- Added supporter profile avatar to the celebration panel, surrounded by an animated multicolor ring.
+- Added animated crown identity badge: "ملك الدعم", "ملك الهدايا", or "نجم العائلة" according to event type.
+- Added entrance, crown pulse, avatar color orbit and name glow effects.
+- Improved the large Super Chat synthesized fanfare with a deeper ceremonial hit and layered rising chimes.
+- Existing custom sound support, master volume, mute, sound enable/disable and optional TTS announcement remain in place.
+
+Validation:
+- Source archive integrity checked before editing.
+- Syntax-only TypeScript/TSX transpilation is to be checked after the changes.
+- Full Vite build and live OBS runtime verification are not claimed in this environment.
+- Project engine requirement remains Node.js >=26 <27.
