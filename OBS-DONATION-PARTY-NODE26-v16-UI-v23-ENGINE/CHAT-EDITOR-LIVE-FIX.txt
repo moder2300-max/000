@@ -1,0 +1,17 @@
+OBS Donation Party — Chat Editor Live Fix (v16.2.1)
+
+Changes:
+- Chat editor settings are now persisted in SQLite app_state.
+- Theme, font size, text color, background color, opacity, radius, position and layout are sent to the server automatically while editing.
+- The server broadcasts chat-overlay configuration changes over the existing authenticated WebSocket/SSE realtime channel.
+- An already-open OBS Browser Source receives changes without copying or replacing its URL.
+- The overlay also fetches the last saved configuration on load using its existing overlay token.
+- Author avatar and author name are rendered in a separate independently positioned layer above the message box.
+- The message text box uses content-driven height with wrapping and a maximum height/scroll fallback, so long messages and font-size changes resize it naturally.
+- Theme selection now applies the theme palette and a matching typography preset automatically.
+- Existing test-preview controls remain separate from live configuration; edits are persisted and broadcast regardless of test mode.
+
+Validation:
+- ZIP integrity checked.
+- TypeScript/TSX syntax transpilation passed for all six edited source files.
+- Full dependency install/build and live OBS runtime test were not run here. Runtime project target is Node.js 26; current validation environment is Node.js 22.

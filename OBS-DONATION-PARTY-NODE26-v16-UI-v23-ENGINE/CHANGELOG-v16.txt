@@ -1,0 +1,17 @@
+OBS DONATION PARTY — v16
+
+1) Automatic broadcast/account discovery is disabled.
+   The app searches for a broadcast only when the user presses "فحص الحساب الآن".
+2) After a successful manual discovery, live chat message monitoring continues using
+   the existing implementation and existing YouTube polling interval.
+3) When the chat ends or becomes unavailable, automatic broadcast rediscovery does not
+   resume. Press "فحص الحساب الآن" again for a new discovery.
+4) The Live Chat Editor keeps its existing test center. The OBS test action is labeled
+   more clearly; it opens the test overlay and copies its URL. To show it in OBS, paste
+   that URL into the Browser Source temporarily, then restore the regular chat URL.
+5) No changes intended to OAuth, database schema, donation/event parsing, or other features.
+
+Verification:
+- ZIP integrity and static source checks completed.
+- Full build/runtime verification not completed in this environment (Node.js 22 is
+  installed here; this project requires Node.js >=26 <27, and node_modules are absent).
