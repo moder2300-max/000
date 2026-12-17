@@ -1,7 +1,11 @@
 
-name: Extract Uploaded ZIP
+name: Automatic ZIP and RAR Extraction
 
 on:
+  push:
+    paths:
+      - '**/*.zip'
+      - '**/*.rar'
   workflow_dispatch:
 
 permissions:
@@ -14,16 +18,68 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Extract ZIP
+      - name: Install extraction tools
         run: |
-          ZIP_FILE="OBS-DONATION-PARTY-NODE26-v16.2.3-EMPTY-AUTHOR-BOX.zip"
-          unzip -o "$ZIP_FILE" -d .
+          sudo apt-get update
+          sudo apt-get install -y unar
+
+      - name: Extract uploaded archives
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT" == "workflow_dispatch" ]]; then
+            mapfile -d '' -t archives < <(
+              find . -type f \
+                \( -iname '*.zip' -o -iname '*.rar' \) \
+                -not -path './.git/*' \
+                -not -path './.github/*' \
+                -print0
+            )
+          elif [[ "$BEFORE" =~ ^0+$ ]]; then
+            mapfile -t archives < <(
+              git ls-tree -r --name-only "$AFTER" |
+              grep -Ei '\.(zip|rar)$' || true
+            )
+          else
+            mapfile -t archives < <(
+              git diff --name-only "$BEFORE" "$AFTER" -- '*.zip' '*.rar'
+            )
+          fi
+
+          if [[ ${#archives[@]} -eq 0 ]]; then
+            echo "No archive files found."
+            exit 0
+          fi
+
+          for archive in "${archives[@]}"; do
+            [[ -f "$archive" ]] || continue
+
+            echo "Extracting: $archive"
+
+            dest="${archive%.*}"
+            mkdir -p "$dest"
+
+            unar -f -o "$dest" "$archive"
+
+            git add -A -- "$dest"
+          done
+
+      - name: Commit extracted files
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git reset -- "$ZIP_FILE"
+
           if ! git diff --cached --quiet; then
-            git commit -m "Extract project ZIP into repository"
+            git commit -m "Automatically extract uploaded archives"
             git push
+          else
+            echo "No extracted changes to commit."
           fi
